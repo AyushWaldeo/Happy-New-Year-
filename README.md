@@ -44,6 +44,14 @@ curl -X POST http://localhost:5000/api/wish \
   -d '{"sender":"Ayush","message":"Wishing everyone a wonderful 2027!"}'
 ```
 
+## GitHub Pages
+
+The frontend is configured for GitHub Pages at
+https://ayushwaldeo.github.io/Happy-New-Year-/ . Pushing to `master` builds and
+deploys the static site through GitHub Actions. GitHub Pages does not run the
+Express API; photos and the sender signature are stored in each visitor's browser.
+Deploy the API separately if the site needs server-backed features.
+
 ## Optional music
 
 Put a royalty-free or public-domain MP3 named `new-year-music.mp3` in the project root. Press **Sound off** on the website to play it. Browsers require a user click before audio can start.
@@ -51,5 +59,4 @@ Put a royalty-free or public-domain MP3 named `new-year-music.mp3` in the projec
 ## Notes
 
 - This starter is local-first. Photos and sender signature stay in the browser; they are not uploaded.
-- The Express API demonstrates Node.js backend integration. The current frontend's sender signature is local-only; the sample wish API can be called with the example above or extended into an editor UI.
-- To publish, deploy the React frontend and Express API to a host that supports Node.js, and configure the API URL/proxy for production.
+- The Express API is available during local development. The GitHub Pages deployment hosts only the frontend; deploy the API separately if you add server-backed frontend features.

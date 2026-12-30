@@ -112,7 +112,16 @@ export default function App() {
   const audioRef = useRef(null);
   const words = ['beautiful beginnings', 'brave new adventures', 'unexpected happiness', 'dreams coming true', 'peace and possibility'];
   useEffect(() => { const timer = setInterval(() => setWordIndex(i => (i + 1) % words.length), 2600); return () => clearInterval(timer); }, []);
-  useEffect(() => { fetch('/api/health').then(r => r.json()).then(d => setServerStatus(d.message)).catch(() => setServerStatus('Frontend ready — start the Node server for API features.')); }, []);
+  useEffect(() => {
+    if (import.meta.env.DEV) {
+      fetch('/api/health')
+        .then(r => r.json())
+        .then(d => setServerStatus(d.message))
+        .catch(() => setServerStatus('Frontend ready — start the Node server for API features.'));
+    } else {
+      setServerStatus('GitHub Pages — browser-only features are ready.');
+    }
+  }, []);
   const celebrate = () => setBurstKey(k => k + 1);
   const share = async () => {
     const text = 'Wishing you a beautiful 2027! May this year bring new beginnings, happiness and dreams come true. ✨';
@@ -150,7 +159,7 @@ export default function App() {
       <section className="final-section section" id="final"><div className="final-stars">✧ ✦ ✧</div><p className="eyebrow">365 NEW OPPORTUNITIES</p><h2>Make it a year<br />to <em>remember.</em></h2><p>Happy New Year 2027!</p><button className="button glass" onClick={celebrate}>Send some fireworks ✨</button><div className="signature">With love, <input value={sender} onChange={e => { setSender(e.target.value); localStorage.setItem('ny27-sender', e.target.value); }} maxLength="35" placeholder="Your name" /></div><small className="server-status">{serverStatus}</small></section>
     </main>
     <footer><span>✦</span> A fresh start. A brighter year. <b>2027</b> <span>✦</span></footer>
-    <audio ref={audioRef} loop preload="none"><source src="/new-year-music.mp3" type="audio/mpeg" /></audio>
+    <audio ref={audioRef} loop preload="none"><source src={`${import.meta.env.BASE_URL}new-year-music.mp3`} type="audio/mpeg" /></audio>
     {toast && <div className="toast" role="status">{toast}</div>}
   </>;
 }
