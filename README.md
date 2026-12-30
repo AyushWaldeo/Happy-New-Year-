@@ -47,10 +47,10 @@ curl -X POST http://localhost:5000/api/wish \
 ## GitHub Pages
 
 The frontend is configured for GitHub Pages at
-https://ayushwaldeo.github.io/Happy-New-Year-/ . Pushing to `master` builds and
-deploys the static site through GitHub Actions. GitHub Pages does not run the
-Express API; photos and the sender signature are stored in each visitor's browser.
-Deploy the API separately if the site needs server-backed features.
+https://ayushwaldeo.github.io/Happy-New-Year-/ and is published from the root of
+the `gh-pages` branch. To update it, run `npm run build` and publish the contents
+of `dist/` to that branch. GitHub Pages does not run the Express API; photos and
+the sender signature are stored in each visitor's browser.
 
 ## Optional music
 
@@ -59,4 +59,4 @@ Put a royalty-free or public-domain MP3 named `new-year-music.mp3` in the projec
 ## Notes
 
 - This starter is local-first. Photos and sender signature stay in the browser; they are not uploaded.
-- The Express API is available during local development. The GitHub Pages deployment hosts only the frontend; deploy the API separately if you add server-backed frontend features.
+- The Express API is available during local development. GitHub Pages hosts only the frontend; deploy the API separately if you add server-backed frontend features.
